@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Task Manager</h1>
+
+    <section class="form-section">
+      <form id="task-form" novalidate>
+        <div class="field">
+          <label for="title-input">Title <span class="required">*</span></label>
+          <input
+            type="text"
+            id="title-input"
+            name="title"
+            placeholder="What needs to be done?"
+            autocomplete="off"
+          >
+        </div>
+        <div class="field">
+          <label for="desc-input">Description <span class="optional">(optional)</span></label>
+          <textarea
+            id="desc-input"
+            name="description"
+            rows="2"
+            placeholder="Add more details…"
+          ></textarea>
+        </div>
+        <p id="form-error" class="error hidden" role="alert"></p>
+        <button type="submit" id="submit-btn">Add Task</button>
+      </form>
+    </section>
+
+    <section class="list-section">
+      <h2>Tasks</h2>
+      <ul id="task-list" aria-live="polite">
+        <li class="empty-state">Loading…</li>
+      </ul>
+    </section>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

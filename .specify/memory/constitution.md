@@ -1,50 +1,62 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# TaskManager Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Technology Constraints (NON-NEGOTIABLE)
+- Frontend: vanilla HTML, CSS, and JavaScript ONLY. No frameworks (React, Vue, Angular, etc.).
+- Backend: Node.js built-in `http` module ONLY. No Express, Fastify, or other libraries.
+- Persistence: a single `data/tasks.json` file ONLY. No databases, no ORM, no localStorage.
+- No npm packages may be added to this project. Zero external dependencies.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. API Contract (NON-NEGOTIABLE)
+- ALL API endpoints MUST return JSON with this exact shape: `{ "success": boolean, "data": any, "error": string | null }`
+- API routes: GET /api/tasks, POST /api/tasks, PUT /api/tasks/:id, DELETE /api/tasks/:id
+- Task IDs MUST be generated using `crypto.randomUUID()` (Node.js built-in, no library needed)
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Code Quality
+- ES6+ syntax required: const/let (never var), arrow functions, async/await, template literals
+- Functions MUST be no longer than 30 lines
+- No inline styles in HTML — all styling goes in styles.css
+- No global variables except a single `const API_BASE = '/api'` in app.js
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Security
+- Input validation REQUIRED on ALL API endpoints before any file I/O operation
+- Task title: required, non-empty after trim, max 200 characters
+- Task description: optional, max 1000 characters
+- The server MUST bind only to `localhost` (127.0.0.1), never 0.0.0.0
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Development Process
+- Every feature MUST have a written specification in `.specify/specs/` BEFORE any code is written
+- No implementation work begins without a completed plan (`.specify/plans/`) and task list (`.specify/tasks/`)
+- Each task MUST be verified against its spec's acceptance criteria before the next task begins
+- Specs are the source of truth — if code conflicts with a spec, fix the code, not the spec
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Project Structure
+```
+/
+  index.html          — Main UI (single page)
+  styles.css          — All styles
+  app.js              — Frontend JavaScript
+  server.js           — Node.js HTTP server (entry point: `node server.js`)
+  data/
+    tasks.json        — Persistence layer (array of task objects)
+  .specify/           — All SDD artifacts (specs, plans, tasks, constitution)
+```
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Data Model
+```json
+{
+  "id": "uuid-v4 string",
+  "title": "string, required, max 200 chars",
+  "description": "string, optional, max 1000 chars",
+  "completed": false,
+  "createdAt": "ISO-8601 timestamp string"
+}
+```
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+- This constitution supersedes all other preferences, suggestions, or conventions
+- An AI agent that violates the constitution MUST stop and ask for clarification
+- Constitution amendments require updating this file AND documenting the reason
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
-
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-05-04 | **Last Amended**: 2026-05-04

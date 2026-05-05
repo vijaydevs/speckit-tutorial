@@ -1,0 +1,37 @@
+[
+  {
+    "id": "c7c1aab4-05a9-4921-9945-39fcb78b8688",
+    "title": "Learn Claude Code",
+    "description": "Learn more ai",
+    "completed": true,
+    "createdAt": "2026-05-05T01:28:32.874Z"
+  },
+  {
+    "id": "9db430e1-09fc-4685-89a7-3d466695d401",
+    "title": "Learn Speckit",
+    "description": "Learn it on learning day so, it would be helpful for your demo",
+    "completed": true,
+    "createdAt": "2026-05-05T01:27:53.710Z"
+  },
+  {
+    "id": "b36f8213-8052-42e3-b015-7e951be9c4ca",
+    "title": "Apply SDD (Spec-Driven Development) at work",
+    "description": "Introduce the constitution + spec + plan + tasks workflow to the team.",
+    "completed": true,
+    "createdAt": "2026-05-04T23:40:08.398Z"
+  },
+  {
+    "id": "4a108da4-88b1-4b00-ae31-64f7d4a08860",
+    "title": "Write the project constitution",
+    "description": "Define non-negotiable tech constraints, code quality rules, and governance.",
+    "completed": true,
+    "createdAt": "2026-05-04T23:39:08.400Z"
+  },
+  {
+    "id": "b2d0eb17-9931-497f-8b63-046932bfe590",
+    "title": "Learn SpecKit basics",
+    "description": "",
+    "completed": true,
+    "createdAt": "2026-05-04T23:38:08.400Z"
+  }
+]
